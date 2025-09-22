@@ -1,5 +1,8 @@
-<div [hidden]="!isShowDiv" class="alert alert-success" role="alert">
+<div [hidden]="!isShowDivSuccess" class="alert alert-success" role="alert">
     Atendimento Agendado com Sucesso!
+</div>
+<div [hidden]="!isShowDivDanger" class="alert alert-danger" role="alert">
+    Erro ao Agendar Atendimento!
 </div>
 <div class="container">
  <h1>Agende seu atendimento</h1>
@@ -10,7 +13,7 @@
     </div>  
     <div class="form-group">
         <label for="formGroupExampleInput">Telefone</label>
-        <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Telefone" required>
+        <input type="text" name="telefone" [(ngModel)]="phoneNumber" [mask]="phoneMask" (ngModelChange)="onPhoneChanged()" class="form-control" id="formGroupExampleInput" placeholder="Telefone" required>
     </div>    
     <div class="form-group">
         <label for="exampleInputEmail1">Email</label>
