@@ -1,8 +1,9 @@
-import { Component,  OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { Client } from '../model/client.model';
 import { ClientService } from '../service/client-service';
+import Swal from 'sweetalert2';
 
 @Component({
    selector: 'app-form-component',
@@ -12,7 +13,7 @@ import { ClientService } from '../service/client-service';
    templateUrl: './form-component.html',
    styleUrls: ['./form-component.scss']
 })
-export class FormComponent implements OnInit {
+export class FormComponent{
 
    clientDetails = {
     name: '',
@@ -45,7 +46,14 @@ export class FormComponent implements OnInit {
     const payload = form.value as unknown as Client;
     this.clientService.clientRegister(payload).subscribe({
       next: () => {
-         this.isShowDivSuccess = true;
+         Swal.fire({
+          toast: true,
+          position: 'top-end',
+          showConfirmButton: false,
+          timer: 3000,          
+          text: 'Atendimento agendado com sucesso, agora é só aguardar o retorno!',
+          icon: 'success',
+        });
          this.clientDetails = {
           name: '',
           phone:'',
@@ -53,22 +61,21 @@ export class FormComponent implements OnInit {
           data_agendamento: '',
           hora_agendamento: ''
          };
-         form.resetForm();
-        setTimeout(() => {
-          this.isShowDivSuccess = false;
-        }, 3000);
+         form.resetForm();        
       },
       error: err => {
-        this.isShowDivDanger = true;
-        setTimeout(() => {
-          this.isShowDivDanger = false;
-        }, 3000);
-        console.error('Erro ao registrar cliente:', err);
+        Swal.fire({     
+        toast: true,
+          position: 'top-end',
+          showConfirmButton: false,
+          timer: 3000,      
+        text: 'Ocorreu um erro ao processar sua solicitação.',
+        icon: 'error', 
+        
+      });
+      console.error('Erro ao registrar cliente:', err);
       }
      })
   }
-  
-  ngOnInit(): void {
-      
-  }  
+    
 }
