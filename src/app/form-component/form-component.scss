@@ -11,12 +11,35 @@ h1{
   margin-bottom: 2em;
 }
 
-.alert{
+.alert-success{
   position: relative;
-  width: 18%;
+  width: 30%;
   padding: 0.75rem 1.25rem;
-  margin: 0 auto;
-  top: 5rem;
-  border: 1px solid transparent;
+  margin: 0 auto;  
+  top: 5rem;  
   border-radius: 0.25rem;
 }
+
+.alert-danger{
+  position: relative;
+  width: 14.2%;
+  padding: 0.75rem 1.25rem;
+  margin: 0 auto;  
+  top: 5rem;  
+  border-radius: 0.25rem;
+}
+
+@media (max-width:1120px){
+   h1{
+    font-size: 1.5em;
+   } 
+   label{
+    font-size: 0.8em;
+   }
+   .alert-success{
+    width: 70%;
+   }
+   .alert-danger{
+    width: 70%;
+   }
+}  
