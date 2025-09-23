@@ -1,31 +1,31 @@
 <div [hidden]="!isShowDivSuccess" class="alert alert-success" role="alert">
-    Atendimento Agendado com Sucesso!
+    Atendimento Agendado com Sucesso, agora é só aguardar o retorno!
 </div>
 <div [hidden]="!isShowDivDanger" class="alert alert-danger" role="alert">
     Erro ao Agendar Atendimento!
 </div>
 <div class="container">
  <h1>Agende seu atendimento</h1>
-  <form>
+  <form #clientForm="ngForm"  (ngSubmit)="onSubmit(clientForm)">
     <div class="form-group">
         <label for="formGroupExampleInput">Nome</label>
-        <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Nome" required>
+        <input type="text" class="form-control" name="name" [(ngModel)]="clientDetails.name" id="formGroupExampleInput" placeholder="Nome" required>
     </div>  
     <div class="form-group">
         <label for="formGroupExampleInput">Telefone</label>
-        <input type="text" name="telefone" [(ngModel)]="phoneNumber" [mask]="phoneMask" (ngModelChange)="onPhoneChanged()" class="form-control" id="formGroupExampleInput" placeholder="Telefone" required>
+        <input type="text" name="phone" [(ngModel)]="clientDetails.phone" [mask]="phoneMask" (ngModelChange)="onPhoneChanged()" class="form-control" id="formGroupExampleInput" placeholder="Telefone" required>
     </div>    
     <div class="form-group">
         <label for="exampleInputEmail1">Email</label>
-        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email" required>    
+        <input type="email" class="form-control" name="email" [(ngModel)]="clientDetails.email" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email" required>    
     </div>  
     <div class="form-group">
         <label for="formGroupExampleInput">Data do Agendamento</label>
-        <input type="date" class="form-control" id="formGroupExampleInput" placeholder="Data do Agendamento" required>
+        <input type="date" class="form-control" id="formGroupExampleInput" name="data_agendamento" [(ngModel)]="clientDetails.data_agendamento" placeholder="Data do Agendamento" required>
     </div>
     <div class="form-group">
         <label for="formGroupExampleInput">Hora do Agendamento</label>
-        <input type="time" class="form-control" id="formGroupExampleInput" placeholder="Hora do Agendamento" required>
+        <input type="time" class="form-control" id="formGroupExampleInput" name="hora_agendamento" [(ngModel)]="clientDetails.hora_agendamento" placeholder="Hora do Agendamento" required>
     </div>
     <button type="submit" class="btn btn-success">Realizar Agendamento</button>
   </form>   
