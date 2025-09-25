@@ -1,14 +1,14 @@
 # FormularioAgendamento
 
 ## Sobre o Frontend
-- O frontend do formulário de agendamento é uma interface do tipo SSR (Server Side Rendering) projetada para coletar e enviar as informações do cliente, garantindo um processo de agendamento ágil e eficiente. Após o envio, uma mensagem de confirmação é exibida por meio do SweetAlert. A interface foi desenvolvida com TypeScript e Angular, assegurando robustez, desempenho e interatividade.
+- O frontend do formulário de agendamento é uma interface do tipo SSR (Server Side Rendering) projetada para coletar e enviar as informações do cliente, garantindo um processo de agendamento ágil e eficiente. Após o envio, uma mensagem de confirmação é exibida por meio do SweetAlert. A interface foi desenvolvida com TypeScript e Angular e com o framework CSS Bootstrap para auxiliar na estilização, assegurando robustez, desempenho e interatividade.
 
 ## ✨ Tecnologias Utilizadas
 - HTML
 - SCSS,
 - TypeScript,
-- Bootstrap
-- Sweet Alert
+- Bootstrap,
+- Sweet Alert,
 - Angular 19
 
 ## 🗒️ Roteiro
