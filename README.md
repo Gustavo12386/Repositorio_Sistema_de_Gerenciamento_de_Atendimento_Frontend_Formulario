@@ -1,6 +1,24 @@
 # FormularioAgendamento
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+## Sobre o Frontend
+- O frontend do formulário de agendamento é uma interface do tipo SSR (Server Side Rendering) projetada para coletar e enviar as informações do cliente, garantindo um processo de agendamento ágil e eficiente. Após o envio, uma mensagem de confirmação é exibida por meio do SweetAlert. A interface foi desenvolvida com TypeScript e Angular, assegurando robustez, desempenho e interatividade.
+
+## ✨ Tecnologias Utilizadas
+- HTML
+- SCSS,
+- TypeScript,
+- Bootstrap
+- Sweet Alert
+- Angular 19
+
+## 🗒️ Roteiro
+- [ ] Criação da interface com Angular
+- [ ] Implementação do Bootstrap
+- [ ] Implementação do SweetAlert
+- [ ] Execução da Aplicação
+
+## Imagem da Interface
+<img width="1487" height="735" alt="cap6" src="https://github.com/user-attachments/assets/a55b3c87-d559-48d4-83b4-e81377114436" />
 
 ## Development server
 
